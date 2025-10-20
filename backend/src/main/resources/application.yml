@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: timesheet-backend
+  datasource:
+    url: jdbc:h2:mem:timesheetdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  security:
+    user:
+      name: admin
+      password: admin
+
+jwt:
+  secret: mySecretKeyThatIsLongEnoughForJWT256BitSecurityRequirement123456789
+  expiration: 86400000
+
+logging:
+  level:
+    com.timesheet: DEBUG
+    org.springframework.security: DEBUG
